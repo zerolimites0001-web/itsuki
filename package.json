@@ -1,0 +1,39 @@
+{
+  "name": "itsuki-ai",
+  "version": "1.0.0",
+  "description": "Espaço local-first para conversar, estudar e criar com múltiplos provedores de IA.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "zerolimites0001-web",
+  "homepage": "https://github.com/zerolimites0001-web/itsuki#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerolimites0001-web/itsuki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zerolimites0001-web/itsuki/issues"
+  },
+  "keywords": [
+    "ai",
+    "chat",
+    "llm",
+    "local-first",
+    "express",
+    "openrouter",
+    "gemini",
+    "openai",
+    "nvidia"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check codex-bridge.js && node --check mcp-client.js && node --check markdown-emphasis.js && node --check reasoning-config.js && node --check runtime-context.js && node --check thinking-output.js && node --check tool-routing.js && node --check visual-context.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0"
+  }
+}

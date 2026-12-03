@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="Itsuki AI — um espaço de conversa, estudo e criação." />
+    <link rel="icon" href="/assets/itsuki-favico.png" />
+    <title>Itsuki AI</title>
+    <script type="module" crossorigin src="/assets/index-HXAgm-aC.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-markdown-DKjyhwJX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-highlight-C6AfJ_5R.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-katex-Dc8nsIP1.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DRK8w99W.css">
+  </head>
+  <body>
+    <div class="app-shell home-mode" id="appShell">
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Navegação">
+        <div class="sidebar-head">
+          <button class="brand-avatar" id="brandHome" title="Início"><img src="/assets/itsuki-sidebar-ico.png" alt="Itsuki AI" /></button>
+          <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Fechar menu" title="Fechar menu"></button>
+        </div>
+        <button class="side-action" id="newChatButton"><span class="side-icon" data-icon="edit"></span><span>Novo chat</span><kbd>⌘ K</kbd></button>
+        <div class="sidebar-search-wrap">
+          <span class="side-icon muted" data-icon="search"></span>
+          <input id="chatSearch" class="sidebar-search" type="search" placeholder="Buscar chats" autocomplete="off" />
+        </div>
+        <button class="side-action" id="notesButton"><span class="side-icon" data-icon="note"></span><span>Notas</span></button>
+        <div class="sidebar-section-title"><span>Recentes</span><button class="tiny-icon-button" id="refreshChats" aria-label="Atualizar conversas" title="Atualizar"></button></div>
+        <div class="chat-history-list" id="chatHistoryList"></div>
+        <div class="sidebar-bottom">
+          <button class="side-action settings-action" id="settingsButton"><span class="side-icon" data-icon="settings"></span><span>Configurações</span></button>
+          <div class="sidebar-user-row">
+            <img src="/assets/avatar_itsuki.png" alt="Itsuki" />
+            <div><strong>Itsuki AI</strong><small>Local · conversas privadas</small></div>
+            <button id="sidebarThemeButton" class="icon-button theme-side-button" title="Alternar tema" aria-label="Alternar tema"></button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button menu-button" id="menuButton" aria-label="Abrir menu" title="Menu"></button>
+            <button class="icon-button new-chat-icon" id="topNewChat" aria-label="Novo chat" title="Novo chat"></button>
+            <div class="persona-picker-anchor">
+              <button class="persona-trigger" id="personaTrigger" aria-expanded="false">
+                <img id="headerPersonaAvatar" src="/assets/avatar_itsuki.png" alt="" />
+                <span id="headerPersonaName">Itsuki</span>
+                <span class="chevron" data-icon="chevron"></span>
+              </button>
+              <div class="floating-menu persona-menu" id="personaMenu" hidden></div>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="model-trigger" id="modelTrigger" aria-expanded="false" title="Provedor e modelo">
+              <span class="provider-dot"></span><span id="currentModelLabel">Conectar um provedor</span><span class="chevron" data-icon="chevron"></span>
+            </button>
+            <button class="context-pill" id="contextPill" title="Uso estimado do contexto"><span class="context-dot"></span><span id="contextLabel">0% contexto</span></button>
+            <button class="icon-button mobile-settings-button" id="mobileSettingsButton" aria-label="Configurações" title="Configurações"></button>
+            <div class="floating-menu model-menu" id="modelMenu" hidden></div>
+          </div>
+        </header>
+
+        <main class="conversation-scroll" id="conversationScroll" tabindex="0">
+          <button class="load-older-button" id="loadOlderButton" hidden>Carregar mensagens anteriores</button>
+          <section class="home-panel" id="homePanel">
+            <div class="hero-content">
+              <div class="hero-avatar-wrap"><img id="heroAvatar" class="hero-avatar" src="/assets/avatar_itsuki.png" alt="Itsuki" /></div>
+              <h1>O que você quer aprender?</h1>
+              <p class="hero-subtitle">Converse, estude ou explore uma ideia.</p>
+              <button class="hero-mode" id="heroModeTrigger"><span>Modo de conversa</span><strong id="heroPersonaName">Itsuki</strong><span class="chevron" data-icon="chevron"></span></button>
+            </div>
+            <div class="home-bottom-meta" id="homeBottomMeta"><span>As respostas podem ter erros. Confira o que for importante.</span><button type="button" class="icon-button" id="homeThemeButton" title="Alternar tema" aria-label="Alternar tema"></button></div>
+          </section>
+          <section class="messages-root" id="messagesRoot" aria-live="polite"></section>
+          <div class="live-response" id="liveResponse" hidden>
+            <div class="assistant-avatar-small"><img id="liveAvatar" src="/assets/avatar_itsuki.png" alt="" /></div>
+            <div class="live-response-body">
+              <div class="thinking-dots-wrap" id="thinkingDots" role="status" aria-label="Itsuki está pensando" aria-live="polite"><span class="thinking-dot" aria-hidden="true"></span><span class="thinking-dot" aria-hidden="true"></span><span class="thinking-dot" aria-hidden="true"></span></div>
+              <section class="thinking-box live-thinking-box" id="liveThinkingBox" aria-label="Thinking fornecido pelo provedor" aria-hidden="true" hidden>
+                <header class="thinking-box-header"><span class="thinking-box-title"><span data-icon="sparkle"></span>Thinking</span><span class="thinking-box-source">Saída do provedor</span></header>
+                <p class="thinking-box-note">Só é mostrado conteúdo explicitamente retornado pela API. Alguns modelos não disponibilizam esse campo; canais internos/privados marcados pelo provedor são omitidos.</p>
+                <p class="thinking-box-status" id="liveThinkingStatus" hidden></p>
+                <pre class="thinking-box-content" id="liveThinkingText" hidden></pre>
+              </section>
+              <div class="live-markdown" id="liveMarkdown"></div>
+            </div>
+          </div>
+          <div class="scroll-end-spacer"></div>
+        </main>
+
+        <footer class="composer-footer">
+          <div class="composer-wrap">
+            <div class="edit-banner" id="editBanner" hidden><span>Você está editando uma mensagem; as respostas posteriores serão removidas ao reenviar.</span><button type="button" id="cancelEditButton">Cancelar</button></div>
+            <div class="attachment-tray" id="attachmentTray" hidden></div>
+            <form class="composer-box" id="promptForm">
+              <button type="button" class="composer-icon-button" id="attachButton" aria-label="Anexar arquivo" title="Anexar arquivo"><span data-icon="paperclip"></span></button>
+              <input id="fileInput" type="file" multiple hidden accept="image/*,.txt,.md,.markdown,.csv,.json,.pdf,.docx,.html,.css,.js,.ts,.py,.yaml,.yml,.xml,.log,.sql" />
+              <textarea id="promptInput" rows="1" placeholder="Pergunte qualquer coisa" aria-label="Escreva sua mensagem"></textarea>
+              <button type="button" class="thinking-toggle" id="thinkingToggle" aria-pressed="false" aria-label="Thinking oculto" title="Thinking oculto" hidden aria-hidden="true" tabindex="-1"><span class="thinking-toggle-icon" data-icon="sparkle" aria-hidden="true"></span><span class="thinking-toggle-label"><span class="thinking-toggle-full">Thinking</span><span class="thinking-toggle-short">Think</span></span><span class="thinking-toggle-value">Off</span></button>
+              <button type="button" class="composer-icon-button tool-toggle-button" id="toolsButton" aria-label="Ferramentas" title="Ferramentas"><span data-icon="sparkle"></span><i class="tool-count-dot" id="toolCountDot"></i></button>
+              <button type="button" class="send-button" id="sendButton" aria-label="Enviar mensagem" title="Enviar"><span data-icon="arrowUp"></span></button>
+              <button type="button" class="send-button stop-button" id="stopButton" aria-label="Parar geração" title="Parar" hidden><span data-icon="stop"></span></button>
+              <div class="floating-menu tools-menu" id="toolsMenu" hidden></div>
+            </form>
+            <div class="composer-meta"><span id="composerHint">As respostas podem ter erros. Confira o que for importante.</span><span class="composer-shortcut">Enter envia · Shift + Enter quebra linha</span></div>
+          </div>
+          <div class="suggestion-row">
+            <button class="suggestion-chip" data-prompt="Por que a derivada de x² é 2x?">Por que a derivada de x² é 2x?</button>
+            <button class="suggestion-chip" data-prompt="Me ajude a estudar para uma prova, passo a passo.">Me ajude a estudar</button>
+            <button class="suggestion-chip" data-prompt="Crie um quiz de cinco perguntas sobre frações.">Criar um quiz</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="settingsBackdrop" hidden>
+      <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <header class="settings-header"><div><span class="eyebrow">PREFERÊNCIAS</span><h2 id="settingsTitle">Configurações</h2></div><button class="icon-button" data-close="settingsBackdrop" aria-label="Fechar configurações"></button></header>
+        <div class="settings-tabs" role="tablist">
+          <button class="settings-tab active" data-tab="providers">Provedores</button>
+          <button class="settings-tab" data-tab="personalities">Personalidades</button>
+          <button class="settings-tab" data-tab="tools">Ferramentas</button>
+          <button class="settings-tab" data-tab="appearance">Aparência</button>
+        </div>
+        <div class="settings-body" id="settingsBody">
+          <section class="settings-page active" data-page="providers">
+            <div class="settings-intro"><h3>Conecte seus provedores</h3><p>As chaves ficam no <code>.env</code> local do servidor e nunca voltam para o navegador.</p></div>
+            <div class="provider-grid" id="providerGrid"></div>
+            <div class="codex-card" id="codexCard">
+              <div class="codex-heading"><div class="provider-mark codex-mark">C</div><div><strong>OpenAI Codex</strong><span id="codexStatusLabel">Use o login oficial do Codex</span></div><span class="status-badge" id="codexBadge">Desconectado</span></div>
+              <p class="codex-explainer">Login por código de dispositivo. O token e a sessão são administrados pelo <code>codex app-server</code> instalado localmente.</p>
+              <div class="codex-code-area" id="codexCodeArea" hidden><div class="code-value"><span id="codexUserCode">----</span><button id="copyCodexCode" class="mini-action">Copiar código</button></div><a id="codexVerifyLink" target="_blank" rel="noopener noreferrer">Abrir página oficial para inserir o código <span data-icon="external"></span></a><small id="codexPollStatus">Aguardando autorização…</small></div>
+              <div class="codex-actions"><button class="primary-button" id="codexLoginButton">Entrar com código</button><button class="secondary-button" id="codexRefreshButton">Verificar sessão</button><button class="text-button danger-text" id="codexLogoutButton" hidden>Sair do Codex</button></div>
+              <p class="inline-hint" id="codexInstallHint" hidden></p>
+            </div>
+            <div class="model-defaults-card">
+              <div><strong>Limites de geração</strong><p>Saída padrão: <b>131.072 tokens</b>. Janela sem metadado publicado: <b>1.000.000 tokens (fallback)</b>.</p></div>
+              <label>Saída padrão <input type="number" id="outputLimitInput" min="1" max="131072" value="131072" /><span>tokens</span></label>
+            </div>
+          </section>
+          <section class="settings-page" data-page="personalities" hidden>
+            <div class="settings-intro"><h3>Modos de conversa</h3><p>Os cinco modos fornecidos são fixos. Adicione seus próprios modos com um avatar e um arquivo Markdown como system prompt.</p></div>
+            <div class="personality-admin-list" id="personalityAdminList"></div>
+            <form class="custom-personality-form" id="customPersonalityForm">
+              <div class="form-heading"><span class="form-icon" data-icon="sparkle"></span><div><h3>Nova personalidade</h3><p>O avatar e o prompt ficam guardados neste projeto.</p></div></div>
+              <div class="form-grid"><label>Nome<input id="customPersonaName" required maxlength="48" placeholder="Ex.: Professora Hana" /></label><label>Descrição curta<input id="customPersonaTagline" maxlength="100" placeholder="Ex.: Calma, curiosa e objetiva" /></label></div>
+              <div class="form-grid file-grid"><label class="file-drop"><span data-icon="image"></span><b>Avatar</b><small id="avatarFileLabel">PNG, JPG, WEBP ou GIF</small><input id="customPersonaAvatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required /></label><label class="file-drop"><span data-icon="fileText"></span><b>System prompt (.md)</b><small id="promptFileLabel">Selecione o arquivo Markdown</small><input id="customPersonaPrompt" type="file" accept=".md,.markdown,text/markdown,text/plain" required /></label></div>
+              <div id="customPersonaPreview" class="custom-persona-preview" hidden><img id="customPersonaPreviewImg" alt="Prévia do avatar" /><span id="customPersonaPreviewName"></span></div>
+              <div class="form-footer"><span class="inline-hint">Ao salvar, confirme o modo no seletor para começar a usá-lo.</span><button class="primary-button" type="submit">Salvar personalidade</button></div>
+            </form>
+          </section>
+          <section class="settings-page" data-page="tools" hidden>
+            <div class="settings-intro"><h3>Ferramentas do chat</h3><p>Search/Fetch usa MCP remoto sem login. As buscas passam pelo serviço escolhido; o app não mantém uma API key de pesquisa.</p></div>
+            <div class="tool-status-list" id="toolStatusList"><div class="subtle-loading"><span class="small-spinner"></span>Verificando MCPs…</div></div>
+            <div class="tool-note"><span data-icon="shield"></span><p><b>Confirmação de quiz</b><br />A chamada <code>quiz_gen</code> pausa a geração até você aprovar ou recusar. No Gemini, o resultado volta como <code>functionResponse</code> vinculado à chamada original.</p></div>
+          </section>
+          <section class="settings-page" data-page="appearance" hidden>
+            <div class="settings-intro"><h3>Aparência e contexto</h3><p>Personalize a interface e confira como são calculados os números mostrados no seletor de modelos.</p></div>
+            <div class="appearance-card"><div class="appearance-icon" data-icon="sun"></div><div><strong>Tema</strong><span>Alterne entre o tema escuro e o tema claro.</span></div><button class="secondary-button" id="themeToggleSettings">Alternar tema</button></div>
+            <div class="model-defaults-card info-card"><div><strong>Metadados de contexto</strong><p>O app mostra primeiro o que veio do catálogo do provedor. Se ele não publicar uma janela de contexto, o rótulo indica explicitamente o fallback de 1M — não como um limite confirmado do modelo.</p></div></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop compact-backdrop" id="quizConfirmBackdrop" hidden>
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="quizConfirmTitle">
+        <div class="confirm-icon" data-icon="quiz"></div><span class="eyebrow">CONFIRMAÇÃO DA FERRAMENTA</span><h2 id="quizConfirmTitle">Criar este quiz?</h2>
+        <p id="quizConfirmDescription">A IA pediu permissão para adicionar um quiz ao chat.</p>
+        <div id="quizConfirmPreview" class="quiz-confirm-preview"></div>
+        <div class="confirm-actions"><button class="secondary-button" id="denyQuizButton">Agora não</button><button class="primary-button" id="approveQuizButton">Aprovar quiz</button></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop compact-backdrop" id="previewBackdrop" hidden>
+      <section class="preview-panel" role="dialog" aria-modal="true" aria-label="Prévia de código">
+        <header class="preview-header"><div><span class="eyebrow">PRÉVIA ISOLADA</span><h2 id="previewTitle">Visualização</h2></div><div class="preview-actions"><label class="toggle-label"><input id="previewExternalToggle" type="checkbox" checked /><span></span>CDN / recursos externos</label><button class="icon-button" data-close="previewBackdrop" aria-label="Fechar prévia"></button></div></header>
+        <div class="preview-frame-wrap"><iframe id="previewFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups" referrerpolicy="no-referrer" title="Prévia isolada de HTML ou SVG"></iframe></div>
+        <footer class="preview-footer"><span>Executado em um iframe isolado, sem acesso à conversa ou às chaves de API.</span><button class="secondary-button" id="refreshPreview">Atualizar prévia</button></footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop compact-backdrop" id="notesBackdrop" hidden>
+      <section class="notes-panel" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+        <header class="settings-header"><div><span class="eyebrow">RASCUNHOS LOCAIS</span><h2 id="notesTitle">Notas</h2></div><button class="icon-button" data-close="notesBackdrop" aria-label="Fechar notas"></button></header>
+        <textarea id="notesInput" class="notes-textarea" placeholder="Anote uma ideia para depois…"></textarea>
+        <footer class="notes-footer"><span id="notesSaveStatus">Salvo localmente</span><button class="primary-button" id="saveNotesButton">Salvar notas</button></footer>
+      </section>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  </body>
+</html>

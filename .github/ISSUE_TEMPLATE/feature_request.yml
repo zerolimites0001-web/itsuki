@@ -1,0 +1,40 @@
+name: Feature request
+description: Sugira uma ideia ou melhoria
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve?
+      placeholder: "Hoje não consigo exportar uma conversa em Markdown..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+      placeholder: "Um botão no menu da conversa que baixa o chat em .md"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Interface
+        - Backend / API
+        - Provedores de IA
+        - Ferramentas / MCP
+        - Documentação
+        - Outro
+    validations:
+      required: true

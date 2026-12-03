@@ -1,0 +1,69 @@
+name: Bug report
+description: Reporte um comportamento inesperado
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! Preencha o máximo que puder para facilitar a reprodução.
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do problema
+      description: O que aconteceu? O que você esperava que acontecesse?
+      placeholder: "Ao enviar uma mensagem com anexo, o streaming para..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Abrir o app em localhost:3001
+        2. Selecionar o modelo X
+        3. Enviar "..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provedor
+    attributes:
+      label: Provedor de IA
+      options:
+        - OpenRouter
+        - NVIDIA
+        - OpenAI
+        - Gemini
+        - Codex
+        - Não se aplica
+    validations:
+      required: false
+
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: SO, versão do Node e navegador
+      placeholder: "Android/Termux · Node 22 · Chrome 141"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / mensagens de erro
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Procurei issues existentes e não encontrei duplicata
+          required: true
+        - label: Removi chaves de API e dados pessoais dos logs
+          required: true

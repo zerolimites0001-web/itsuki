@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b0b12"/>
+      <stop offset="0.55" stop-color="#111018"/>
+      <stop offset="1" stop-color="#0a0a10"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(340 90) rotate(28) scale(680 420)">
+      <stop stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(1280 430) rotate(-24) scale(620 380)">
+      <stop stop-color="#f472b6" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(980 40) rotate(12) scale(520 320)">
+      <stop stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#8b5cf6" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#22d3ee" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="text" x1="120" y1="180" x2="620" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="500" fill="url(#bg)"/>
+  <rect width="1600" height="500" fill="url(#aurora1)"/>
+  <rect width="1600" height="500" fill="url(#aurora2)"/>
+  <rect width="1600" height="500" fill="url(#aurora3)"/>
+
+  <!-- grade sutil -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 100H1600M0 200H1600M0 300H1600M0 400H1600"/>
+    <path d="M200 0V500M400 0V500M600 0V500M800 0V500M1000 0V500M1200 0V500M1400 0V500"/>
+  </g>
+
+  <!-- órbitas -->
+  <g fill="none" stroke="#a78bfa" stroke-opacity="0.22" stroke-width="1.2">
+    <ellipse cx="1150" cy="250" rx="300" ry="120" transform="rotate(-18 1150 250)"/>
+    <ellipse cx="1150" cy="250" rx="220" ry="86" transform="rotate(-18 1150 250)"/>
+    <ellipse cx="1150" cy="250" rx="360" ry="150" transform="rotate(-18 1150 250)" stroke-opacity="0.1"/>
+  </g>
+
+  <!-- núcleo luminoso -->
+  <circle cx="1150" cy="250" r="86" fill="#8b5cf6" fill-opacity="0.16" filter="url(#soft)"/>
+  <circle cx="1150" cy="250" r="52" fill="#a78bfa" fill-opacity="0.22" filter="url(#soft)"/>
+  <circle cx="1150" cy="250" r="10" fill="#e9d5ff" filter="url(#glow)"/>
+
+  <!-- pétalas de sakura -->
+  <g fill="#f9a8d4" fill-opacity="0.85">
+    <path d="M1015 128c10-9 26-6 30 6 4 12-8 22-19 24-11 2-20-9-17-19 1-5 3-8 6-11z" opacity="0.75"/>
+    <path d="M1332 372c12-10 30-7 34 7 4 14-9 25-22 27-13 2-23-10-20-22 1-5 4-9 8-12z" opacity="0.6"/>
+    <path d="M1268 132c8-7 20-5 23 5 3 10-6 18-15 19-9 1-16-7-14-15 1-4 3-6 6-9z" opacity="0.5"/>
+    <path d="M980 352c8-7 20-5 23 5 3 10-6 18-15 19-9 1-16-7-14-15 1-4 3-6 6-9z" opacity="0.45"/>
+  </g>
+  <g fill="#c4b5fd" fill-opacity="0.7">
+    <circle cx="760" cy="96" r="2.5"/>
+    <circle cx="1460" cy="120" r="2"/>
+    <circle cx="1490" cy="300" r="2.5"/>
+    <circle cx="700" cy="410" r="2"/>
+    <circle cx="880" cy="60" r="1.8"/>
+    <circle cx="1380" cy="450" r="1.8"/>
+  </g>
+
+  <!-- marca -->
+  <g transform="translate(120 190)">
+    <g filter="url(#glow)">
+      <path d="M22 0l6.6 15.4L44 22l-15.4 6.6L22 44l-6.6-15.4L0 22l15.4-6.6L22 0z" fill="#c4b5fd"/>
+    </g>
+    <text x="70" y="42" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5" fill="url(#text)">Itsuki AI</text>
+  </g>
+
+  <text x="122" y="352" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18"
+    font-weight="500" letter-spacing="7" fill="#a1a1b5">CONVERSA · ESTUDO · CRIAÇÃO</text>
+  <rect x="122" y="382" width="340" height="2" fill="url(#stroke)" opacity="0.8"/>
+
+  <text x="1478" y="440" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="15" letter-spacing="3" fill="#7c7c96">LOCAL-FIRST · MIT</text>
+
+  <rect x="0.5" y="0.5" width="1599" height="499" stroke="#ffffff" stroke-opacity="0.06"/>
+</svg>
