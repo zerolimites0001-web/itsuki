@@ -6,6 +6,7 @@
 
 **Um espaço local para conversar, estudar e criar — com múltiplos provedores de IA, ferramentas reais e histórico que nunca sai da sua máquina.**
 
+[![CI](https://github.com/zerolimites0001-web/itsuki/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zerolimites0001-web/itsuki/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-8b5cf6?style=for-the-badge)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-%E2%89%A520-3c873a?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Feito com Express](https://img.shields.io/badge/express-5.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com)
