@@ -33,7 +33,7 @@
     "check": "node --check server.js && node --check codex-bridge.js && node --check mcp-client.js && node --check markdown-emphasis.js && node --check reasoning-config.js && node --check runtime-context.js && node --check thinking-output.js && node --check tool-routing.js && node --check visual-context.js"
   },
   "dependencies": {
-    "dotenv": "^16.5.0",
+    "dotenv": "^18.0.10",
     "express": "^5.1.0"
   }
 }
