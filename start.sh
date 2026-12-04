@@ -23,5 +23,5 @@ if [[ ! -f node_modules/express/package.json || ! -f node_modules/dotenv/package
   echo "Instalando dependências de produção (somente na primeira execução)…"
   npm ci --omit=dev
 fi
-printf '\nItsuki AI iniciando. Quando aparecer a mensagem de API pronta, abra http://localhost:%s\n\n' "${PORT:-3001}"
+printf '\nItsuki AI iniciando. Quando aparecer a mensagem de API pronta, abra http://localhost:%s\n\n' "${PORT:-3000}"
 exec npm start

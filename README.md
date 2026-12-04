@@ -91,7 +91,7 @@ npm ci --omit=dev
 npm start
 ```
 
-Open **http://localhost:3001** and keep the terminal open. `Ctrl+C` stops the server.
+Open **http://localhost:3000** and keep the terminal open. `Ctrl+C` stops the server.
 
 ```bash
 PORT=3101 ./start.sh   # custom port

@@ -19,7 +19,7 @@ const DATA_DIR = path.join(ROOT, 'chats-history');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const CUSTOM_PERSONA_DIR = path.join(ROOT, 'personalities', 'custom');
 const ENV_PATH = path.join(ROOT, '.env');
-const PORT = Number(process.env.PORT || 3001);
+const PORT = Number(process.env.PORT || 3000);
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
