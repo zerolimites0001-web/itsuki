@@ -1,51 +1,51 @@
 name: Bug report
-description: Reporte um comportamento inesperado
+description: Report unexpected behavior
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Obrigado por reportar! Preencha o máximo que puder para facilitar a reprodução.
+        Thanks for reporting! The more detail you provide, the easier it is to reproduce.
 
   - type: textarea
-    id: descricao
+    id: description
     attributes:
-      label: Descrição do problema
-      description: O que aconteceu? O que você esperava que acontecesse?
-      placeholder: "Ao enviar uma mensagem com anexo, o streaming para..."
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+      placeholder: "When I send a message with an attachment, streaming..."
     validations:
       required: true
 
   - type: textarea
-    id: passos
+    id: steps
     attributes:
-      label: Passos para reproduzir
+      label: Steps to reproduce
       placeholder: |
-        1. Abrir o app em localhost:3001
-        2. Selecionar o modelo X
-        3. Enviar "..."
+        1. Open the app at localhost:3001
+        2. Select model X
+        3. Send "..."
     validations:
       required: true
 
   - type: dropdown
-    id: provedor
+    id: provider
     attributes:
-      label: Provedor de IA
+      label: AI provider
       options:
         - OpenRouter
         - NVIDIA
         - OpenAI
         - Gemini
         - Codex
-        - Não se aplica
+        - Not applicable
     validations:
       required: false
 
   - type: input
-    id: ambiente
+    id: environment
     attributes:
-      label: Ambiente
-      description: SO, versão do Node e navegador
+      label: Environment
+      description: OS, Node version, and browser
       placeholder: "Android/Termux · Node 22 · Chrome 141"
     validations:
       required: true
@@ -53,17 +53,17 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Logs / mensagens de erro
+      label: Logs / error messages
       render: shell
     validations:
       required: false
 
   - type: checkboxes
-    id: confirmacoes
+    id: confirmations
     attributes:
-      label: Confirmações
+      label: Confirmations
       options:
-        - label: Procurei issues existentes e não encontrei duplicata
+        - label: I searched existing issues and found no duplicate
           required: true
-        - label: Removi chaves de API e dados pessoais dos logs
+        - label: I removed API keys and personal data from the logs
           required: true

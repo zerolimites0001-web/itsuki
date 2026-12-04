@@ -1,24 +1,24 @@
-## 📋 Resumo
+## 📋 Summary
 
-<!-- O que este PR muda e por quê? -->
+<!-- What does this PR change and why? -->
 
-## 🔗 Issue relacionada
+## 🔗 Related issue
 
 <!-- Closes #123 -->
 
-## 🧪 Como testar
+## 🧪 How to test
 
 1.
 2.
 
 ## ✅ Checklist
 
-- [ ] Rodei `npm run check`
-- [ ] Testei localmente (`npm start`)
-- [ ] Não incluí `.env`, chaves ou dados pessoais
-- [ ] Atualizei a documentação, se necessário
-- [ ] O escopo está focado em um único assunto
+- [ ] Ran `npm run check`
+- [ ] Tested locally (`npm start`)
+- [ ] No `.env`, keys, or personal data included
+- [ ] Updated documentation if needed
+- [ ] Scope is limited to a single topic
 
-## 📸 Capturas (se aplicável)
+## 📸 Screenshots (if applicable)
 
-<!-- Antes / depois, GIF ou screenshots da interface -->
+<!-- Before / after, GIF, or interface screenshots -->

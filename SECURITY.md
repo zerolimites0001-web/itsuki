@@ -1,35 +1,35 @@
-# 🔒 Política de segurança
+# 🔒 Security policy
 
-## Escopo
+## Scope
 
-O Itsuki AI foi projetado para **uso local**. Ele não inclui autenticação de usuários e não deve ser exposto diretamente à internet.
+Itsuki AI is designed for **local use**. It does not include user authentication and must not be exposed directly to the internet.
 
-## Versões suportadas
+## Supported versions
 
-| Versão | Suporte |
+| Version | Supported |
 |---|---|
 | `main` (1.x) | ✅ |
-| versões antigas | ❌ |
+| older versions | ❌ |
 
-## Reportando uma vulnerabilidade
+## Reporting a vulnerability
 
-**Não abra uma issue pública para vulnerabilidades.**
+**Please do not open a public issue for security problems.**
 
-- Use o [Private Vulnerability Reporting](https://github.com/zerolimites0001-web/itsuki/security/advisories/new) do GitHub, ou
-- Envie um e-mail para o mantenedor com:
-  - descrição do problema;
-  - passos de reprodução (PoC, se possível);
-  - impacto estimado;
-  - versão/commit afetado.
+- Use GitHub's [Private Vulnerability Reporting](https://github.com/zerolimites0001-web/itsuki/security/advisories/new), or
+- Email the maintainer with:
+  - a description of the issue;
+  - reproduction steps (a PoC if possible);
+  - the estimated impact;
+  - the affected version/commit.
 
-Retornamos em até **72 horas** com uma confirmação e um plano de correção.
+You can expect an acknowledgement within **72 hours**, along with a fix plan.
 
-## Boas práticas ao rodar
+## Safe operating practices
 
-- Rode apenas em `localhost` ou em uma rede confiável.
-- Nunca faça commit do arquivo `.env` preenchido.
-- Trate as chaves de API como senhas e revogue-as se vazarem.
-- Mantenha Node.js e dependências atualizados (`npm audit`).
-- Anexos e histórico de chats ficam em disco: cuide do backup e das permissões da pasta.
+- Run it only on `localhost` or on a trusted network.
+- Never commit a filled `.env` file.
+- Treat API keys as passwords and revoke them if they leak.
+- Keep Node.js and dependencies up to date (`npm audit`).
+- Attachments and chat history live on disk: take care of backups and folder permissions.
 
-Obrigada por ajudar a manter o projeto seguro 💜
+Thank you for helping keep the project safe 💜

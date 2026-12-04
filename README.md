@@ -4,52 +4,52 @@
 
 # Itsuki AI
 
-**Um espaço local para conversar, estudar e criar — com múltiplos provedores de IA, ferramentas reais e histórico que nunca sai da sua máquina.**
+**A local space to chat, study, and create — with multiple AI providers, real tools, and a history that never leaves your machine.**
 
 [![CI](https://github.com/zerolimites0001-web/itsuki/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zerolimites0001-web/itsuki/actions/workflows/ci.yml)
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-8b5cf6?style=for-the-badge)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8b5cf6?style=for-the-badge)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-%E2%89%A520-3c873a?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
-[![Feito com Express](https://img.shields.io/badge/express-5.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com)
-[![Local-first](https://img.shields.io/badge/local--first-sim-f472b6?style=for-the-badge)](#-privacidade-e-segurança)
-[![PRs bem-vindos](https://img.shields.io/badge/PRs-bem--vindos-22d3ee?style=for-the-badge)](CONTRIBUTING.md)
+[![Built with Express](https://img.shields.io/badge/express-5.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com)
+[![Local-first](https://img.shields.io/badge/local--first-yes-f472b6?style=for-the-badge)](#-privacy-and-security)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-22d3ee?style=for-the-badge)](CONTRIBUTING.md)
 
-[Visão geral](#-visão-geral) ·
-[Recursos](#-recursos) ·
-[Início rápido](#-início-rápido) ·
-[Provedores](#-provedores-de-ia) ·
-[API](#-api-http) ·
-[Estrutura](#-estrutura-do-projeto) ·
-[Contribuir](#-contribuindo)
+[Overview](#-overview) ·
+[Features](#-features) ·
+[Quick start](#-quick-start) ·
+[Providers](#-ai-providers) ·
+[API](#-http-api) ·
+[Structure](#-project-structure) ·
+[Contributing](#-contributing)
 
 </div>
 
 ---
 
-## 🌸 Visão geral
+## 🌸 Overview
 
-O **Itsuki AI** é uma aplicação web leve que roda inteiramente na sua máquina. O servidor Express guarda chats, anexos, notas e personas em disco; o frontend compilado entrega uma interface de conversa com streaming, renderização de Markdown, fórmulas matemáticas, quizzes interativos e troca de modelo em tempo real.
+**Itsuki AI** is a lightweight web app that runs entirely on your machine. An Express server stores chats, attachments, notes, and personas on disk, while the compiled frontend delivers a chat interface with streaming, Markdown rendering, math formulas, interactive quizzes, and live model switching.
 
-Nada de conta, nada de nuvem obrigatória: você conecta suas próprias chaves de API e o histórico permanece local. O tráfego de mensagens vai apenas para o provedor que **você** escolher.
+No account, no mandatory cloud: you connect your own API keys and the history stays local. Message traffic goes only to the provider **you** choose.
 
-> **Este repositório é o pacote compilado pronto para rodar.** A interface em `client/` já está buildada — não é necessário `npm run build`.
+> **This repository is the ready-to-run compiled package.** The frontend in `client/` is already built — `npm run build` is not needed.
 
 ---
 
-## ✨ Recursos
+## ✨ Features
 
-| | Recurso | Descrição |
+| | Feature | Description |
 |---|---|---|
-| 💬 | **Streaming de respostas** | Tokens chegam em tempo real via SSE, com botão de parar que preserva o texto parcial no histórico. |
-| 🧠 | **Múltiplos provedores** | OpenRouter, NVIDIA, OpenAI, Gemini e Codex, selecionáveis por conversa. |
-| 🎭 | **Personas** | Crie e edite personalidades com avatar próprio, tom e instruções dedicadas. |
-| 📝 | **Notas** | Bloco de anotações local integrado ao app. |
-| 📚 | **Quizzes** | Perguntas com histórico de respostas, gabarito e explicações; resultado compartilhável com a IA. |
-| 🔎 | **Busca e leitura web** | Ferramentas MCP reais quando o modelo pede pesquisa ou leitura de URL. |
-| 🖼️ | **Anexos multimodais** | Imagens encaminhadas apenas a modelos com suporte visual confirmado. |
-| 📐 | **Markdown completo** | KaTeX, syntax highlighting e correção automática de ênfase mal formatada. |
-| 🗂️ | **Histórico persistente** | Conversas salvas em disco, com busca, edição e reenvio de mensagens. |
-| 🌗 | **Tema claro/escuro** | Interface responsiva com foco em leitura confortável. |
-| 🔒 | **Privacidade por padrão** | Chaves, chats e anexos ficam locais; `.env` nunca é versionado. |
+| 💬 | **Streaming replies** | Tokens arrive in real time over SSE, and the stop button preserves partial text in the history. |
+| 🧠 | **Multiple providers** | OpenRouter, NVIDIA, OpenAI, Gemini, and Codex, selectable per conversation. |
+| 🎭 | **Personas** | Create and edit personalities with their own avatar, tone, and instructions. |
+| 📝 | **Notes** | A local notepad built into the app. |
+| 📚 | **Quizzes** | Questions with answer history, answer keys, and explanations; results can be shared with the AI. |
+| 🔎 | **Web search and reading** | Real MCP tools when the model asks for research or URL reading. |
+| 🖼️ | **Multimodal attachments** | Images are forwarded only to models with confirmed visual support. |
+| 📐 | **Full Markdown** | KaTeX, syntax highlighting, and automatic fixes for malformed emphasis markers. |
+| 🗂️ | **Persistent history** | Conversations saved to disk with search, editing, and message resending. |
+| 🌗 | **Light and dark themes** | A responsive interface focused on comfortable reading. |
+| 🔒 | **Private by default** | Keys, chats, and attachments stay local; `.env` is never committed. |
 
 ---
 
@@ -69,39 +69,39 @@ Nada de conta, nada de nuvem obrigatória: você conecta suas próprias chaves d
 
 ---
 
-## 🚀 Início rápido
+## 🚀 Quick start
 
-### Requisitos
+### Requirements
 
-- **Node.js 20 LTS** ou superior (o launcher verifica a versão)
+- **Node.js 20 LTS** or newer (the launcher checks the version)
 - **npm** 9+
-- Linux, macOS ou Android/Termux
+- Linux, macOS, or Android/Termux
 
-### Rodando
+### Running
 
 ```bash
 git clone https://github.com/zerolimites0001-web/itsuki.git
 cd itsuki
 
-# opção 1 — launcher (instala deps de produção na primeira execução)
+# option 1 — launcher (installs production deps on first run)
 ./start.sh
 
-# opção 2 — manual
+# option 2 — manual
 npm ci --omit=dev
 npm start
 ```
 
-Abra **http://localhost:3001** e mantenha o terminal aberto. `Ctrl+C` encerra o servidor.
+Open **http://localhost:3001** and keep the terminal open. `Ctrl+C` stops the server.
 
 ```bash
-PORT=3101 ./start.sh   # outra porta
+PORT=3101 ./start.sh   # custom port
 ```
 
-> Se o extrator não preservar a permissão de execução, use `bash start.sh`.
+> If the archive did not preserve the executable bit, use `bash start.sh`.
 
-### Configurando as chaves
+### Setting up keys
 
-Copie o exemplo e preencha o que for usar — ou cadastre direto na tela de **Configurações**:
+Copy the example and fill in what you need — or add them in the **Settings** screen:
 
 ```bash
 cp .env.example .env
@@ -115,115 +115,115 @@ GEMINI_API_KEY=
 ITSUKI_TIME_ZONE=America/Fortaleza
 ```
 
-Nunca faça commit do `.env` preenchido: ele já está no `.gitignore`.
+Never commit a filled `.env`: it is already ignored by `.gitignore`.
 
 ---
 
-## 🔌 Provedores de IA
+## 🔌 AI providers
 
-| Provedor | Uso | Chave |
+| Provider | Use case | Key |
 |---|---|---|
-| **OpenRouter** | Catálogo amplo de modelos, incluindo roteamento e modelos gratuitos | `OPENROUTER_API_KEY` |
-| **NVIDIA** | Nemotron e modelos de visão para resumo de anexos | `NVIDIA_API_KEY` |
-| **OpenAI** | Modelos GPT e Codex | `OPENAI_API_KEY` |
-| **Google Gemini** | Modelos Gemini | `GEMINI_API_KEY` |
-| **Codex** | Login OAuth dedicado, gerenciado pelo app | — |
+| **OpenRouter** | Broad model catalog, routing, and free models | `OPENROUTER_API_KEY` |
+| **NVIDIA** | Nemotron and vision models for attachment summaries | `NVIDIA_API_KEY` |
+| **OpenAI** | GPT and Codex models | `OPENAI_API_KEY` |
+| **Google Gemini** | Gemini models | `GEMINI_API_KEY` |
+| **Codex** | Dedicated OAuth login managed by the app | — |
 
-As chaves podem ser salvas pelo app e ficam apenas no armazenamento local.
-
----
-
-## 🧭 Estilo de interface
-
-- Controles de *Thinking* ficam ocultos por decisão de design; o esforço de raciocínio segue a preferência salva e as capacidades anunciadas pelo modelo.
-- Ao interromper uma resposta, a parte já gerada permanece visível e é gravada como resposta interrompida.
-- O renderizador normaliza `** negrito **`, `*itálico*` e `~~tachado~~` com espaços sobrando, preservando quebras de linha de respostas sem formatação.
-- Um chat novo só é criado no servidor quando a primeira mensagem é enviada.
+Keys can be saved from the app and are stored locally only.
 
 ---
 
-## 🗂️ Estrutura do projeto
+## 🧭 Interface behavior
+
+- *Thinking* controls are hidden by design; reasoning effort follows the saved preference and the capabilities announced by the model.
+- When a reply is interrupted, the generated part stays visible and is saved as an interrupted response.
+- The renderer normalizes `** bold **`, `*italic*`, and `~~strike~~` with stray spaces while preserving line breaks in unformatted replies.
+- A new chat is only created on the server when the first message is sent.
+
+---
+
+## 🗂️ Project structure
 
 ```text
 itsuki/
-├── client/                 # frontend compilado (HTML, CSS, JS e assets)
+├── client/                 # compiled frontend (HTML, CSS, JS, assets)
 │   ├── index.html
-│   └── assets/             # bundles, fontes KaTeX e imagens
+│   └── assets/             # bundles, KaTeX fonts, and images
 ├── docs/
-│   └── banner.svg          # arte do repositório
+│   └── banner.svg          # repository artwork
 ├── .github/
-│   ├── workflows/ci.yml    # lint de sintaxe + smoke test
+│   ├── workflows/ci.yml    # syntax check + smoke test
 │   ├── ISSUE_TEMPLATE/
 │   └── PULL_REQUEST_TEMPLATE.md
-├── server.js               # servidor Express: API, SSE e persistência
-├── codex-bridge.js         # ponte com o Codex
-├── mcp-client.js           # cliente MCP (busca/leitura web)
-├── reasoning-config.js     # configuração de esforço de raciocínio
-├── markdown-emphasis.js    # normalização de Markdown
-├── thinking-output.js      # tratamento de blocos de raciocínio
-├── tool-routing.js         # roteamento de ferramentas
-├── runtime-context.js      # data/hora/fuso por turno
-├── visual-context.js       # contexto multimodal
-├── start.sh                # launcher com checagens de ambiente
+├── server.js               # Express server: API, SSE, and persistence
+├── codex-bridge.js         # Codex bridge
+├── mcp-client.js           # MCP client (web search/reading)
+├── reasoning-config.js     # reasoning effort configuration
+├── markdown-emphasis.js    # Markdown emphasis normalization
+├── thinking-output.js      # reasoning block handling
+├── tool-routing.js         # tool routing
+├── runtime-context.js      # date/time/timezone per turn
+├── visual-context.js       # multimodal context
+├── start.sh                # launcher with environment checks
 ├── .env.example
 └── package.json
 ```
 
 ---
 
-## 🌐 API HTTP
+## 🌐 HTTP API
 
-O servidor expõe uma API JSON/SSE simples, consumida pelo frontend:
+The server exposes a simple JSON/SSE API used by the frontend:
 
-| Método | Rota | Função |
+| Method | Route | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Estado do servidor |
-| `GET` | `/api/config` | Configuração pública do app |
-| `GET` | `/api/chats` | Lista conversas |
-| `POST` | `/api/chats` | Cria conversa |
-| `GET` | `/api/chats/:id` | Detalha conversa |
-| `POST` | `/api/chats/:id/stream` | Envia mensagem (SSE) |
-| `POST` | `/api/chats/:id/compact` | Compacta contexto |
-| `POST` | `/api/chats/:id/attachments` | Envia anexo |
-| `GET` | `/api/attachments/:chatId/:attachmentId` | Baixa anexo |
-| `POST` | `/api/chats/:id/tools/:toolCallId/decision` | Aprova/recusa ferramenta |
-| `GET`/`POST` | `/api/personalities` | Lista/cria personas |
-| `DELETE` | `/api/personalities/:id` | Remove persona |
-| `GET`/`PUT` | `/api/notes` | Lê/salva notas |
-| `GET` | `/api/providers/:provider/models` | Lista modelos |
-| `POST` | `/api/providers/:provider/key` | Salva chave do provedor |
-| `GET`/`POST` | `/api/codex/status` · `/api/codex/login/start` · `/api/codex/logout` | Sessão Codex |
-| `GET` | `/api/mcp/status` | Estado das ferramentas MCP |
+| `GET` | `/api/health` | Server status |
+| `GET` | `/api/config` | Public app configuration |
+| `GET` | `/api/chats` | List conversations |
+| `POST` | `/api/chats` | Create a conversation |
+| `GET` | `/api/chats/:id` | Conversation details |
+| `POST` | `/api/chats/:id/stream` | Send a message (SSE) |
+| `POST` | `/api/chats/:id/compact` | Compact the context |
+| `POST` | `/api/chats/:id/attachments` | Upload an attachment |
+| `GET` | `/api/attachments/:chatId/:attachmentId` | Download an attachment |
+| `POST` | `/api/chats/:id/tools/:toolCallId/decision` | Approve/deny a tool call |
+| `GET`/`POST` | `/api/personalities` | List/create personas |
+| `DELETE` | `/api/personalities/:id` | Delete a persona |
+| `GET`/`PUT` | `/api/notes` | Read/save notes |
+| `GET` | `/api/providers/:provider/models` | List models |
+| `POST` | `/api/providers/:provider/key` | Save a provider key |
+| `GET`/`POST` | `/api/codex/status` · `/api/codex/login/start` · `/api/codex/logout` | Codex session |
+| `GET` | `/api/mcp/status` | MCP tool status |
 
 ---
 
-## 🔒 Privacidade e segurança
+## 🔒 Privacy and security
 
-- Chaves, chats, anexos e personas personalizadas ficam **locais**, no disco da máquina.
-- Nenhum `.env` preenchido, credencial ou histórico é versionado — veja o [`.gitignore`](.gitignore) e a [política de segurança](SECURITY.md).
-- Mensagens e anexos são enviados apenas ao provedor selecionado; buscas vão para Exa ou Parallel quando a ferramenta está ativa.
-- **Não exponha a porta do app publicamente** sem autenticação e proteção adequadas — ele foi desenhado para uso local.
+- Keys, chats, attachments, and custom personas stay **local**, on your machine's disk.
+- No filled `.env`, credential, or history is ever committed — see [`.gitignore`](.gitignore) and the [security policy](SECURITY.md).
+- Messages and attachments are sent only to the selected provider; searches go to Exa or Parallel when the tool is active.
+- **Do not expose the app port publicly** without proper authentication and protection — it is designed for local use.
 
 ---
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Sugestões, correções e melhorias são muito bem-vindas. Leia o [guia de contribuição](CONTRIBUTING.md) e abra uma issue usando um dos templates.
+Suggestions, fixes, and improvements are very welcome. Read the [contributing guide](CONTRIBUTING.md) and open an issue using one of the templates.
 
 ```bash
-git checkout -b feat/minha-melhoria
-git commit -m "feat: minha melhoria"
-git push origin feat/minha-melhoria
+git checkout -b feat/my-improvement
+git commit -m "feat: my improvement"
+git push origin feat/my-improvement
 ```
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Distribuído sob a **Licença MIT** — veja [`LICENSE`](LICENSE).
+Distributed under the **MIT License** — see [`LICENSE`](LICENSE).
 
 <div align="center">
 
-Feito com cuidado, chá e um pouco de magia 🌸
+Made with care, tea, and a little bit of magic 🌸
 
 </div>

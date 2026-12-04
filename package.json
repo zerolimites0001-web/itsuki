@@ -1,7 +1,7 @@
 {
   "name": "itsuki-ai",
   "version": "1.0.0",
-  "description": "Espaço local-first para conversar, estudar e criar com múltiplos provedores de IA.",
+  "description": "Local-first space to chat, study, and create with multiple AI providers.",
   "private": true,
   "type": "module",
   "license": "MIT",

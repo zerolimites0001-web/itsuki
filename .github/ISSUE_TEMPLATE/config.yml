@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 🔒 Vulnerabilidade de segurança
+  - name: 🔒 Security vulnerability
     url: https://github.com/zerolimites0001-web/itsuki/security/advisories/new
-    about: Reporte problemas de segurança em privado, não em uma issue pública.
-  - name: 💬 Dúvidas e ideias
+    about: Report security issues privately, not in a public issue.
+  - name: 💬 Questions and ideas
     url: https://github.com/zerolimites0001-web/itsuki/discussions
-    about: Converse sobre o projeto, tire dúvidas e compartilhe ideias.
+    about: Talk about the project, ask questions, and share ideas.

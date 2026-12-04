@@ -1,51 +1,51 @@
-# 🤝 Contribuindo com o Itsuki AI
+# 🤝 Contributing to Itsuki AI
 
-Obrigado pelo interesse! Este é um projeto pequeno e experimental — issues, ideias e pull requests são muito bem-vindos.
+Thanks for your interest! This is a small, experimental project — issues, ideas, and pull requests are all very welcome.
 
-## Antes de abrir uma issue
+## Before opening an issue
 
-1. Procure nas [issues existentes](https://github.com/zerolimites0001-web/itsuki/issues) para evitar duplicatas.
-2. Verifique se você está na versão mais recente da branch `main`.
-3. Reproduza o problema com o mínimo de passos possível.
+1. Search the [existing issues](https://github.com/zerolimites0001-web/itsuki/issues) to avoid duplicates.
+2. Make sure you are on the latest `main`.
+3. Reproduce the problem with as few steps as possible.
 
-Use os templates disponíveis em **New issue** — eles ajudam a entender o contexto rapidinho.
+Use the templates under **New issue** — they help us understand the context quickly.
 
-## Fluxo de pull request
+## Pull request workflow
 
 ```bash
 git clone https://github.com/zerolimites0001-web/itsuki.git
 cd itsuki
 npm ci
-git checkout -b feat/minha-melhoria
+git checkout -b feat/my-improvement
 ```
 
-1. Mantenha o escopo pequeno e focado em um único assunto.
-2. Siga o estilo do código existente (ESM, 2 espaços, sem ponto e vírgula supérfluo).
-3. Rode `npm run check` antes de enviar.
-4. Descreva **o que** mudou e **por quê** no PR.
+1. Keep the scope small and focused on a single topic.
+2. Follow the existing code style (ESM, 2 spaces, no superfluous semicolons).
+3. Run `npm run check` before submitting.
+4. Describe **what** changed and **why** in the PR.
 
-### Convenção de commits
+### Commit convention
 
-Seguimos [Conventional Commits](https://www.conventionalcommits.org/pt-br/):
+We follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
 
 ```
-feat: adiciona seletor de modelo na barra lateral
-fix: corrige streaming interrompido em respostas longas
-docs: atualiza instruções de instalação
-refactor: separa roteamento de ferramentas
-chore: atualiza dependências
+feat: add model selector to the sidebar
+fix: preserve partial text when streaming is interrupted
+docs: update installation instructions
+refactor: split tool routing
+chore: bump dependencies
 ```
 
-## O que evitar
+## What to avoid
 
-- Commitar `.env`, chaves, histórico de chats ou qualquer dado pessoal.
-- Enviar `node_modules/` ou artefatos de build.
-- Grandes refatorações sem discussão prévia em uma issue.
+- Committing `.env`, keys, chat history, or any personal data.
+- Pushing `node_modules/` or build artifacts.
+- Large refactors without prior discussion in an issue.
 
-## Licença
+## License
 
-Ao contribuir, você concorda que sua contribuição será distribuída sob a [Licença MIT](LICENSE).
+By contributing, you agree that your contribution will be released under the [MIT License](LICENSE).
 
 ---
 
-Dúvidas? Abra uma issue com a label **question** — respondemos com carinho 🌸
+Questions? Open an issue with the **question** label — we answer with care 🌸
